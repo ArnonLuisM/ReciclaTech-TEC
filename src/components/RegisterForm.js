@@ -33,8 +33,8 @@ export default function RegisterForm() {
       {state?.errors?.number && <p>{state.errors.number[0]}</p>}
 
       <input name="complement" type="complement" placeholder="Complemento (opcional)" />
-      {state?.errors?.complement && <p>{state.errors.complement[0]}</p>}E
-
+      {state?.errors?.complement && <p>{state.errors.complement[0]}</p>}
+    
     {state?.errors && (
         <pre>
             {JSON.stringify(state.errors, null, 2)}
