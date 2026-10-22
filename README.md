@@ -34,7 +34,7 @@ Abra o `.env` e preencha:
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=root
-DB_PASSWORD=escolha_uma_senha
+DB_PASSWORD=senha_do_banco
 DB_NAME=reciclatech
 SESSION_SECRET=gere_um_valor_aleatorio
 ```
