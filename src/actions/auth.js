@@ -3,8 +3,41 @@
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { registerSchema } from "@/validations/auth";
-import { createUser } from "@/services/users";
+import { loginSchema, registerSchema } from "@/validations/auth";
+import { createUser, findUserByEmail } from "@/services/users";
+import { createSession } from "@/lib/session";
+
+export async function login(prevState, formData) {
+  const rawEmail = formData.get("email");
+  const rawPassword = formData.get("password");
+  const email = typeof rawEmail === "string" ? rawEmail : "";
+
+  const result = loginSchema.safeParse({
+    email: rawEmail,
+    password: rawPassword,
+  });
+
+  if (!result.success) {
+    return {
+      errors: z.flattenError(result.error).fieldErrors,
+      values: { email },
+    };
+  }
+
+  const user = await findUserByEmail(result.data.email);
+  const passwordMatches =
+    user && await bcrypt.compare(result.data.password, user.password_hash);
+
+  if (!passwordMatches) {
+    return {
+      message: "E-mail ou senha inválidos.",
+      values: { email },
+    };
+  }
+
+  await createSession(user.id);
+  redirect("/");
+}
 
 export async function register(prevState, formData) {
   const data = Object.fromEntries(formData);
