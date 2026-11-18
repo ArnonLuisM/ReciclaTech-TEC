@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Cores Centrais do projeto */
+@theme{ 
+    --darkEmerald: #026939;
+    --jadeGreen: #3BB44B;
+    --verdeMenta: #a2cda8a0;
+    --pearlAqua: #B7DBCE;
+    --malachite: #3BDF51;
+    --verdeMusgo: rgba(87, 145, 90, 0.95);
+    --racingRed: #F72323;
+    --mintCream: #EDF5EE;
+    --shadow: rgba(0,0,0,.2);
+    --corDoFooter: #002310;
+    --corDoFooter2: #001711;
+    --brancoTransparente :rgba(255, 255, 255, 0.221);
+    --gradienteBranco: linear-gradient(90deg, transparent, white, transparent);
+    --gradienteBrancoVertical: linear-gradient(0deg, transparent, white, transparent);
+    --gradienteVerde: linear-gradient(to right, #11873F, var(--malachite));
+}
