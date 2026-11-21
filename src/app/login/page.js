@@ -10,7 +10,7 @@ export default async function LoginPage({ searchParams }) {
       <section className={styles.card} aria-labelledby="login-title">
         <div className={styles.imagePanel}>
           <Image
-            src="/img/image-left.png"
+            src="/img/reciclaTech.png"
             alt=""
             fill
             sizes="(max-width: 760px) 100vw, 44vw"
