@@ -8,7 +8,7 @@ export default function CadastroPage() {
       <section className={styles.card} aria-label="Cadastro de usuário">
         <div className={styles.imagePanel}>
           <Image
-            src="/img/image-left.png"
+            src="/img/reciclaTech.png"
             alt=""
             fill
             sizes="(max-width: 760px) 100vw, 44vw"
