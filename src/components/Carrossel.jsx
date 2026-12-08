@@ -34,7 +34,7 @@ export default function carrossel() {
   }
 
   return (
-    <div className="relative mx-auto my-4 w-[80vw] overflow-hidden bg-(--jadeGreen) p-4 rounded-md">
+    <div className="relative mx-auto my-4 w-full overflow-hidden rounded-md bg-(--jadeGreen) p-4">
       <button
         type="button"
         onClick={prevSlide}

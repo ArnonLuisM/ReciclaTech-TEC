@@ -3,8 +3,8 @@ import React from 'react'
 function Footer() {
   return (
     <div className='bg-(--corDoFooter)'>
-       <div className="flex flex-row pt-10 pb-15 ml-100 mr-auto text-white gap-20 align-stretch w-100 text-sm">
-            <div className="flex justify-center align-center gap-1 mt-2 mr-90">
+       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-10 text-sm text-white sm:flex-row sm:flex-wrap sm:justify-between lg:gap-12">
+            <div className="mt-2 flex max-w-sm items-center gap-3">
 
                     <img src="/img/reciclaTech.png" alt="Logo ReciclaTech" className='h-25 w-25 mt-4 mr-4'/>
                     <div className="flex flex-col">
@@ -14,21 +14,21 @@ function Footer() {
                     </div>
             </div>
            
-            <div className="flex flex-col justify-center align-center gap-1 ml-4">
+            <div className="flex flex-col justify-center gap-1">
                 <p className='pt-3 pb-2 font-semibold text-base'>Plataforma</p>
                 <a href='#'>teste</a>
                 <a href='#'>teste</a>
                 <a href='#'>teste</a>
             </div>
 
-            <div className="flex flex-col justify-center align-center gap-1">
+            <div className="flex flex-col justify-center gap-1">
                 <p href='#' className='pt-3 pb-2 font-semibold text-base'>Links</p>
                 <a href='#'>teste</a>
                 <a href='#'>teste</a>
                 <a href='#'>teste</a>
             </div>
 
-            <div className="flex flex-col justify-center align-center gap-1">
+            <div className="flex flex-col justify-center gap-1">
                 <p href='#' className='pt-3 pb-2 font-semibold text-base'>Contato</p>
                 <a href='#'>teste</a>
                 <a href='#'>teste</a>
