@@ -16,23 +16,21 @@ function Footer() {
            
             <div className="flex flex-col justify-center gap-1">
                 <p className='pt-3 pb-2 font-semibold text-base'>Plataforma</p>
-                <a href='#'>teste</a>
-                <a href='#'>teste</a>
-                <a href='#'>teste</a>
+                <a href='#'>Creditos</a>
+                <a href='#'>Noticias</a>
             </div>
 
             <div className="flex flex-col justify-center gap-1">
                 <p href='#' className='pt-3 pb-2 font-semibold text-base'>Links</p>
-                <a href='#'>teste</a>
-                <a href='#'>teste</a>
-                <a href='#'>teste</a>
+                <a href='#'>Instagram</a>
+                <a href='#'>Facebook</a>
+                <a href='#'>Twitter</a>
             </div>
 
             <div className="flex flex-col justify-center gap-1">
                 <p href='#' className='pt-3 pb-2 font-semibold text-base'>Contato</p>
-                <a href='#'>teste</a>
-                <a href='#'>teste</a>
-                <a href='#'>teste</a>
+                <a href='#'>Celular</a>
+                <a href='#'>E-Mail</a>
             </div>
        </div>
 

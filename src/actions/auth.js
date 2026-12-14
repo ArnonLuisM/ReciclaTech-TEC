@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { loginSchema, registerSchema } from "@/validations/auth";
 import { createUser, findUserByEmail } from "@/services/users";
-import { createSession } from "@/lib/session";
+import { createSession, deleteSession } from "@/lib/session";
 
 export async function login(prevState, formData) {
   const rawEmail = formData.get("email");
@@ -62,4 +62,9 @@ export async function register(prevState, formData) {
   }
 
   redirect("/login?cadastro=ok");
+}
+
+export async function logout() {
+  await deleteSession();
+  redirect("/");
 }
