@@ -15,16 +15,16 @@ async function Header() {
         </div>
       <div className="flex flex-wrap items-center justify-center gap-4">  
         <div className="flex flex-wrap justify-center gap-3 pt-2 mr-2 sm:pl-6 sm:pt-5 lg:pl-25">
-          <a href="#">Home</a>
-          <a href="#">Ranking</a>
-          <a href="#">Contato</a>
+          <a href="/">Home</a>
+          <a href="/adote">Produtos</a>
+          <a href="/ranking">Ranking</a>
         </div>
 
           {session ? <ProfileMenu/> : <AuthLinks/>}
           
       </div>  
     </div>
-  )
+  );
 }
 
 export default Header

@@ -39,10 +39,10 @@ export default function ProfileMenu() {
       {isOpen && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-md border-t-4 border-1 border-t-(--jadeGreen) bg-(--mintCream)/50 text-(--mintCream)"
+          className="absolute right-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-md border-t-4 border-1 border-t-(--jadeGreen) bg-(--mintCream)/50 text-black"
         >
           <a
-            href="#"
+            href="/perfil"
             role="menuitem"
             className="block px-4 py-2"
           >

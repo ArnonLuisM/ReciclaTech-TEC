@@ -71,7 +71,21 @@ docker exec -it reciclatech-db mysql -uroot -p reciclatech -e "SHOW TABLES;"
 | Rodar o projeto | `pnpm dev` |
 | Verificar o código | `pnpm lint` |
 
-## 4. Problemas comuns
+## 4. Atualização do banco existente
+
+Em uma instalação nova, `bd/schema.sql` já cria as colunas de produtos, usuários ativos e reservas vinculadas a usuários. Em um banco que já está em uso, faça backup e execute **uma vez** `bd/migrations/20261214_marketplace.sql` antes de iniciar a nova versão. A migração mantém os registros existentes, associa reservas ao usuário quando o e-mail antigo corresponde e cancela reservas ativas duplicadas mais antigas para garantir uma reserva ativa por produto.
+
+As imagens são gravadas em `public/uploads` com nomes aleatórios e limite de 5 MB (JPEG, PNG ou WebP). Em implantação com filesystem efêmero, configure armazenamento persistente para essa pasta antes de aceitar imagens em produção.
+
+## 5. Funcionalidades
+
+- `/adote`: catálogo público com busca, filtros e reserva autenticada.
+- `/doacoes/nova`: cadastro autenticado de produto.
+- `/perfil/produtos`: produtos próprios, reservas feitas e solicitações recebidas.
+- `/admin`: indicadores e gerenciamento de usuários, produtos e reservas, restrito ao papel `admin`.
+- `/api/perfil/dados`: exportação autenticada dos dados próprios em JSON; o perfil também permite correção e encerramento/anonimização da conta.
+
+## 6. Problemas comuns
 
 | Erro | Solução |
 |---|---|
@@ -82,7 +96,7 @@ docker exec -it reciclatech-db mysql -uroot -p reciclatech -e "SHOW TABLES;"
 | O banco não importou o `schema.sql` | Ele só é importado na primeira criação do volume. Rode `docker compose down -v` e `docker compose up -d`. |
 | `command not found: pnpm` ou `docker` | A ferramenta não está instalada; veja a seção 1. |
 
-## 5. Estrutura (resumo)
+## 7. Estrutura (resumo)
 
 ```
 bd/schema.sql      tabelas do banco (importado pelo Docker)
@@ -96,7 +110,7 @@ src/components/    componentes de interface
 
 Fluxo de uma operação: **página → action → validação → service → banco**.
 
-## 6. Dependências do projeto
+## 8. Dependências do projeto
 
 Instaladas automaticamente pelo `pnpm install`:
 

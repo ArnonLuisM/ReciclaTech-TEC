@@ -29,9 +29,9 @@ function page() {
 
               <div className="flex flex-wrap justify-center gap-4 font-semibold md:justify-start">
 
-                <a href="#" className='text-(--mintCream) rounded-full pl-8 pr-8 pt-2 pb-2 border-1 border-black bg-linear-to-r from-(--darkEmerald) to-(--jadeGreen)'>Quero Doar</a>
+                <a href="/doacoes/nova" className='text-(--mintCream) rounded-full pl-8 pr-8 pt-2 pb-2 border-1 border-black bg-linear-to-r from-(--darkEmerald) to-(--jadeGreen)'>Quero Doar</a>
 
-                <a href="#" className='rounded-full pl-5 pr-5 pt-2 pb-2 bg-(--mintCream) border-1 border-black text-black'>Quero Receber</a>
+                <a href="/adote" className='rounded-full pl-5 pr-5 pt-2 pb-2 bg-(--mintCream) border-1 border-black text-black'>Quero Receber</a>
 
               </div>
 
@@ -57,7 +57,7 @@ function page() {
         <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
           <p className='text-3xl font-bold sm:text-4xl lg:text-5xl'>Doações da Semana</p>
 
-          <a href='#' className='font-semibold'>Ver todas</a>
+          <a href='/adote' className='font-semibold'>Ver todas</a>
         </div>
 
         <Carrossel/>

@@ -12,7 +12,7 @@
     "bcryptjs": "^3.0.3",
     "jose": "^6.2.13",
     "mysql2": "^3.24.6",
-    "next": "16.4.2",
+    "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "^4.6.7"
@@ -20,7 +20,7 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.4.5",
     "tailwindcss": "^4"
   },
   "packageManager": "pnpm@12.11.2"

@@ -28,7 +28,7 @@ export async function login(prevState, formData) {
   const passwordMatches =
     user && await bcrypt.compare(result.data.password, user.password_hash);
 
-  if (!passwordMatches) {
+  if (!passwordMatches || !user.is_active) {
     return {
       message: "E-mail ou senha inválidos.",
       values: { email },
