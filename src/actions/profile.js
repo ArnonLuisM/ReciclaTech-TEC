@@ -3,14 +3,14 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { getSession } from "@/lib/session";
+import { getActionUser } from "@/lib/authorization";
 import { updateUserProfile } from "@/services/users";
 import { profileSchema } from "@/validations/profile";
 
 export async function updateProfile(prevState, formData) {
-  const session = await getSession();
+  const user = await getActionUser();
 
-  if (!session) {
+  if (!user) {
     return {
       message: "Você precisa estar logado para atualizar seu perfil.",
     };
@@ -26,7 +26,7 @@ export async function updateProfile(prevState, formData) {
     };
   }
 
-  await updateUserProfile(session.userId, result.data);
+  await updateUserProfile(user.id, result.data);
 
   revalidatePath("/perfil");
 

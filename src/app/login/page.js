@@ -3,7 +3,7 @@ import LoginForm from "@/components/LoginForm";
 import styles from "@/app/auth.module.css";
 
 export default async function LoginPage({ searchParams }) {
-  const { cadastro } = await searchParams;
+  const { cadastro, conta } = await searchParams;
 
   return (
     <main className={styles.page}>
@@ -37,6 +37,12 @@ export default async function LoginPage({ searchParams }) {
           {cadastro === "ok" && (
             <p className={styles.success} role="status">
               Cadastro realizado com sucesso! Faça login.
+            </p>
+          )}
+
+          {conta === "encerrada" && (
+            <p className={styles.success} role="status">
+              A conta foi encerrada e os dados pessoais foram anonimizados.
             </p>
           )}
 

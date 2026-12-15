@@ -4,8 +4,12 @@ import { getSession } from "@/lib/session";
 import { findUserById } from "@/services/users";
 import ProfileForm from "@/components/ProfileForm";
 import styles from "@/app/auth.module.css";
+import CloseAccountForm from "@/components/CloseAccountForm";
+import Link from "next/link";
+import { connection } from "next/server";
 
 export default async function PerfilPage() {
+  await connection();
   const session = await getSession();
 
   if (!session) {
@@ -14,7 +18,7 @@ export default async function PerfilPage() {
 
   const user = await findUserById(session.userId);
 
-  if (!user) {
+  if (!user || !user.is_active) {
     redirect("/login");
   }
 
@@ -38,6 +42,14 @@ export default async function PerfilPage() {
           </p>
 
           <ProfileForm user={user} />
+          <div className="mt-6 rounded-xl bg-white p-4 text-sm text-gray-700">
+            <p className="font-semibold text-gray-900">Seus dados pessoais</p>
+            <p className="mt-1">Consulte e corrija seus dados nesta página ou solicite uma cópia completa.</p>
+            <a href="/api/perfil/dados" className="mt-3 inline-block font-semibold text-(--darkEmerald) underline">Baixar meus dados</a>
+            <p className="mt-2">As informações do seu perfil são privadas e usadas para o funcionamento da plataforma.</p>
+          </div>
+          {user.role !== "admin" && <CloseAccountForm />}
+          <p className="mt-5 text-center text-sm"><Link href="/perfil/produtos" className="font-semibold text-(--darkEmerald) underline">Acompanhar meus produtos e reservas</Link></p>
         </div>
       </section>
     </main>

@@ -6,6 +6,7 @@ import { z } from "zod";
 import { loginSchema, registerSchema } from "@/validations/auth";
 import { createUser, findUserByEmail } from "@/services/users";
 import { createSession } from "@/lib/session";
+import { cookies } from "next/headers";
 
 export async function login(prevState, formData) {
   const rawEmail = formData.get("email");
@@ -28,7 +29,7 @@ export async function login(prevState, formData) {
   const passwordMatches =
     user && await bcrypt.compare(result.data.password, user.password_hash);
 
-  if (!passwordMatches) {
+  if (!passwordMatches || !user.is_active) {
     return {
       message: "E-mail ou senha inválidos.",
       values: { email },
@@ -62,4 +63,9 @@ export async function register(prevState, formData) {
   }
 
   redirect("/login?cadastro=ok");
+}
+
+export async function logout() {
+  (await cookies()).delete("reciclatech_session");
+  redirect("/");
 }

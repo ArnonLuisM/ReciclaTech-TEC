@@ -1,26 +1,37 @@
 import Link from "next/link";
+import Image from "next/image";
+import { getCurrentUser } from "@/lib/authorization";
+import { logout } from "@/actions/auth";
 
-function Header() {
+export default async function Header() {
+  const user = await getCurrentUser();
   return (
-    <div className="flex flex-col items-center justify-between gap-3 px-4 font-semibold text-(--mintCream) sm:flex-row sm:pl-8 sm:pr-4 lg:pl-12 lg:pr-2">
-        <div className="flex items-center gap-3 sm:pt-5">
-            <img src="/img/reciclaTech.png" alt="Logo ReciclaTech" className='h-8 w-8'/>  
-            <h5>ReciclaTech</h5>
-        </div>
-      <div className="flex flex-wrap items-center justify-center gap-4">  
-        <div className="flex flex-wrap justify-center gap-3 pt-2 sm:pl-6 sm:pt-5 lg:pl-25">
-          <a href="#">Home</a>
-          <a href="#">Ranking</a>
-          <a href="#">Contato</a>
-        </div>
-
-          <div className="flex gap-3 pt-2 text-black sm:pt-3">   
-              <a href="#" className='rounded-full pl-5 pr-5 pt-2 pb-2 bg-(--mintCream) border-1 border-black'>Cadastrar</a>
-              <a href="#" className=' text-(--mintCream) rounded-full pl-8 pr-8 pt-2 pb-2 border-1 border-black bg-linear-to-r from-(--darkEmerald) to-(--jadeGreen)'>Login</a>
-          </div>
-      </div>  
+    <div className="flex flex-col items-center justify-between gap-3 px-4 py-4 font-semibold text-(--mintCream) sm:flex-row sm:px-8 lg:px-12">
+      <Link href="/" className="flex items-center gap-3">
+        <Image src="/img/reciclaTech.png" alt="Logo ReciclaTech" width={32} height={32} className="h-8 w-8" />
+        <span>ReciclaTech</span>
+      </Link>
+      <nav aria-label="Navegação principal" className="flex flex-wrap items-center justify-center gap-4">
+        <Link href="/">Início</Link>
+        <Link href="/adote">Encontrar produtos</Link>
+        <Link href="/ranking">Ranking</Link>
+        {user && <Link href="/doacoes/nova">Cadastrar produto</Link>}
+        {user && <Link href="/perfil/produtos">Minha atividade</Link>}
+        {user?.role === "admin" && <Link href="/admin">Administração</Link>}
+      </nav>
+      <div className="flex flex-wrap items-center justify-center gap-3 text-black">
+        {user ? (
+          <>
+            <Link href="/perfil" className="rounded-full border border-black bg-(--mintCream) px-5 py-2">Meu perfil</Link>
+            <form action={logout}><button className="rounded-full border border-black bg-linear-to-r from-(--darkEmerald) to-(--jadeGreen) px-6 py-2 text-(--mintCream)">Sair</button></form>
+          </>
+        ) : (
+          <>
+            <Link href="/cadastro" className="rounded-full border border-black bg-(--mintCream) px-5 py-2">Cadastrar</Link>
+            <Link href="/login" className="rounded-full border border-black bg-linear-to-r from-(--darkEmerald) to-(--jadeGreen) px-8 py-2 text-(--mintCream)">Login</Link>
+          </>
+        )}
+      </div>
     </div>
-  )
+  );
 }
-
-export default Header

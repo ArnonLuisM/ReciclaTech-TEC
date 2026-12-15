@@ -36,7 +36,10 @@ CREATE TABLE devices (
    device_condition  enum('novo','bom','funcional','com_defeito','para_pecas') DEFAULT 'funcional',
    description  text DEFAULT NULL,
    photo  varchar(255) DEFAULT NULL,
-   status  enum('available','reserved','donated') DEFAULT 'available',
+   category  varchar(100) NOT NULL DEFAULT 'Outros',
+   location_city  varchar(150) DEFAULT NULL,
+   additional_info  text DEFAULT NULL,
+   status  enum('available','reserved','donated','inactive') NOT NULL DEFAULT 'available',
    created_at  timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -84,10 +87,11 @@ INSERT INTO  points_config  ( action_key ,  points_value ) VALUES
 CREATE TABLE  reservations  (
    id  int(11) NOT NULL,
    device_id  int(11) NOT NULL,
-   adopter_name  varchar(150) NOT NULL,
-   adopter_email  varchar(150) NOT NULL,
+   adopter_name  varchar(150) DEFAULT NULL,
+   adopter_email  varchar(150) DEFAULT NULL,
    purpose  text DEFAULT NULL,
-   status  enum('pending','approved','rejected','completed') DEFAULT 'pending',
+   user_id  int(11) DEFAULT NULL,
+   status  enum('pending','confirmed','cancelled','completed') NOT NULL DEFAULT 'pending',
    created_at  timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -105,6 +109,7 @@ CREATE TABLE  users  (
    role  enum('admin','user') DEFAULT 'user',
    created_at  timestamp NOT NULL DEFAULT current_timestamp(),
    points  int(11) DEFAULT 0,
+   is_active  tinyint(1) NOT NULL DEFAULT 1,
    address_street  varchar(255) DEFAULT NULL,
    address_number  varchar(10) DEFAULT NULL,
    address_complement  varchar(255) DEFAULT NULL,
@@ -149,7 +154,10 @@ ALTER TABLE  points_config
 --
 ALTER TABLE  reservations 
   ADD PRIMARY KEY ( id ),
-  ADD KEY  device_id  ( device_id );
+  ADD KEY  device_id  ( device_id ),
+  ADD KEY  user_id  ( user_id ),
+  ADD COLUMN active_device_id int(11) GENERATED ALWAYS AS (CASE WHEN status IN ('pending','confirmed') THEN device_id ELSE NULL END) STORED,
+  ADD UNIQUE KEY uq_reservations_active_device (active_device_id);
 
 --
 -- Índices de tabela  users 
@@ -157,6 +165,9 @@ ALTER TABLE  reservations
 ALTER TABLE  users 
   ADD PRIMARY KEY ( id ),
   ADD UNIQUE KEY  email  ( email );
+
+ALTER TABLE reservations
+  ADD CONSTRAINT reservations_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL;
 
 --
 -- AUTO_INCREMENT para tabelas despejadas
