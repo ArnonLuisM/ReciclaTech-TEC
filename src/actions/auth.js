@@ -5,8 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { loginSchema, registerSchema } from "@/validations/auth";
 import { createUser, findUserByEmail } from "@/services/users";
-import { createSession } from "@/lib/session";
-import { cookies } from "next/headers";
+import { createSession, deleteSession } from "@/lib/session";
 
 export async function login(prevState, formData) {
   const rawEmail = formData.get("email");
@@ -66,6 +65,6 @@ export async function register(prevState, formData) {
 }
 
 export async function logout() {
-  (await cookies()).delete("reciclatech_session");
+  await deleteSession();
   redirect("/");
 }

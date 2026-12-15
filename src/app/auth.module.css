@@ -24,6 +24,7 @@
   position: relative;
   min-height: 520px;
   align-self: stretch;
+  overflow: hidden;
 }
 
 .image {
@@ -36,6 +37,20 @@
   flex-direction: column;
   justify-content: center;
   padding: 24px 24px 24px 0;
+}
+
+.profilePage {
+  flex: 1;
+  min-height: 0;
+}
+
+.profileCard {
+  width: min(100%, 700px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.profileFormPanel {
+  padding: 24px;
 }
 
 .brand {
@@ -233,6 +248,10 @@
 
   .formPanel {
     padding: 32px 20px;
+  }
+
+  .profileCard {
+    width: min(100%, 520px);
   }
 }
 

@@ -23,7 +23,7 @@ function page() {
 
                 <h1 className='mb-6 text-4xl font-extrabold sm:text-6xl lg:mb-10 lg:text-8xl'>Seja a Diferença!</h1>
 
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae ea, quisquam explicabo labore eligendi facilis expedita totam, consequuntur tempora, rem exercitationem quod! Hic a, iure ad esse ab aspernatur voluptatibus!</p>
+                <p className='font-semibold'>Conectamos pessoas que querem doar equipamentos eletrônicos a quem precisa deles. Assim, damos novos usos aos aparelhos e evitamos o descarte incorreto.</p>
 
               </div>
 
@@ -42,11 +42,11 @@ function page() {
 
         <div className="mt-16 flex flex-col items-center gap-8 px-4 text-(--mintCream) sm:grid sm:grid-cols-2 sm:justify-items-center md:mt-65 md:grid-cols-3 lg:gap-4 mx-auto">
 
-          <BlocoMetrica titulo="X kg de lixo eletrônico descartado" desc="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Beatae, rerum ex deleniti" img="/img/iconeCpu.svg"/>
+          <BlocoMetrica titulo="X kg de lixo eletrônico descartado" desc="Resíduos eletrônicos encaminhados para reciclagem." img="/img/iconeCpu.svg"/>
 
-          <BlocoMetrica titulo="Y dispositivos doados" desc="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Beatae, rerum ex deleniti" img="/img/iconeSmartphone.svg"/>
+          <BlocoMetrica titulo="Y dispositivos doados" desc="Equipamentos que ganharam uma nova vida." img="/img/iconeSmartphone.svg"/>
 
-          <BlocoMetrica titulo="Z doadores ativos" desc="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Beatae, rerum ex deleniti" img="/img/iconeUsers.svg"/>
+          <BlocoMetrica titulo="Z doadores ativos" desc="Pessoas que já ajudaram a comunidade." img="/img/iconeUsers.svg"/>
           
 
         </div>
@@ -68,15 +68,15 @@ function page() {
 
           <div className="mb-12 px-4 pt-16 text-center text-(--mintCream) sm:mb-20 sm:px-8 sm:pt-[10vw]">
             <p className='mb-5 text-3xl font-bold sm:text-4xl lg:text-5xl'>Como funciona?</p>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aliquam similique placeat dolorem doloremque. </p>
+            <p>Doar é simples: cadastre, encontre uma pessoa ou instituição e combine a entrega.</p>
           </div>
 
 
           <div className="mb-16 grid grid-cols-1 justify-items-center px-4 sm:grid-cols-2 lg:mb-60 lg:grid-cols-3 lg:gap-1">
   
-            <Informativo titulo="Cadastre o dispositivo" desc="Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolore hic ipsum, doloribus deleniti corrupti consequuntur consectetur error qui!" img="/img/acessorios.webp"/>
-            <Informativo titulo="Encontre ou seja encontrado" desc="Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolore hic ipsum, doloribus deleniti corrupti consequuntur consectetur error qui!" img="/img/acessorios.webp"/>
-            <Informativo titulo="Retire ou envie" desc="Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolore hic ipsum, doloribus deleniti corrupti consequuntur consectetur error qui!" img="/img/acessorios.webp"/>
+            <Informativo titulo="Cadastre o dispositivo" desc="Informe quais equipamentos você deseja doar e descreva suas condições." img="/img/icon-sustentabilidade.png"/>
+            <Informativo titulo="Encontre ou seja encontrado" desc="Conecte-se com quem precisa do dispositivo ou com uma instituição próxima." img="/img/icon-impactoSocial.png"/>
+            <Informativo titulo="Retire ou envie" desc="Combine a retirada ou envie o equipamento de forma segura." img="/img/icon-trophy.png"/>
 
           </div>
 
@@ -86,17 +86,17 @@ function page() {
               <div className="flex w-full max-w-130 flex-col gap-10 text-(--mintCream)">
                 <p className='text-3xl font-bold sm:text-4xl lg:text-5xl'>Ecopontos na Cidade</p>
 
-                <p className='max-w-130'>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quisquam hic est possimus quae, natus quibusdam beatae placeat, animi nesciunt nemo laboriosam! Recusandae commodi temporibus facere eos, nam non iste esse.</p>
+                <p className='max-w-130'>Confira os ecopontos e instituições próximas para doar, receber ou descartar equipamentos eletrônicos com segurança.</p>
 
                  <p className='font-semibold text-xl'>Legenda</p>
 
                 
 
-                <BlocoMetrica titulo="Sua localização" desc="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Beatae, rerum ex deleniti" img="/img/Disc.svg"/>
+                <BlocoMetrica titulo="Sua localização" desc="Mostra onde você está no mapa." img="/img/Disc.svg"/>
 
-                <BlocoMetrica titulo="Ecoponto" desc="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Beatae, rerum ex deleniti" img="/img/Map-pin.svg"/>
+                <BlocoMetrica titulo="Ecoponto" desc="Ponto de coleta para descarte correto." img="/img/Map-pin.svg"/>
 
-                <BlocoMetrica titulo="Instituições Sociais/ONG's" desc="Lorem, ipsum dolor sit amet consectetur adipisicing elit. Beatae, rerum ex deleniti" img="/img/casinha.svg"/>
+                <BlocoMetrica titulo="Instituições Sociais/ONG's" desc="Organizações que recebem equipamentos." img="/img/casinha.svg"/>
   
 
               </div>
@@ -109,7 +109,7 @@ function page() {
             <div className="w-full max-w-190">
               <p className='mb-6 text-3xl font-bold sm:text-4xl lg:mb-10 lg:text-5xl'>O que Doar:</p>
 
-              <BlocoExemplos ex1="Exemplo 1" ex2="Exemplo 2" ex3="Exemplo 3" ex4="Exemplo 4" img="/img/notebooks.webp" />
+              <BlocoExemplos ex1="Celulares" ex2="Notebooks" ex3="Tablets" ex4="Monitores" img="/img/notebooks.webp" />
               
             </div>
 
@@ -118,7 +118,7 @@ function page() {
 
               <p className='mb-6 text-3xl font-bold sm:text-4xl lg:mb-10 lg:text-5xl'>O que não Doar:</p>
               
-              <BlocoExemplos ex1="Exemplo 1" ex2="Exemplo 2" ex3="Exemplo 3" ex4="Exemplo 4" img="/img/bateriasVazadas.webp" />
+              <BlocoExemplos ex1="Baterias vazadas" ex2="Pilhas estufadas" ex3="Equipamentos queimados" ex4="Componentes com vazamento" img="/img/bateriasVazadas.webp" />
 
             </div>
 

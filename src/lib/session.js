@@ -39,6 +39,10 @@ export async function createSession(userId) {
   });
 }
 
+export async function deleteSession() {
+  (await cookies()).delete(COOKIE_NAME);
+}
+
 export async function getSession() {
   const token = (await cookies()).get(COOKIE_NAME)?.value;
   if (!token) return null;

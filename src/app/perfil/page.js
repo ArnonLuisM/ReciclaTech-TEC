@@ -7,6 +7,7 @@ import styles from "@/app/auth.module.css";
 import CloseAccountForm from "@/components/CloseAccountForm";
 import Link from "next/link";
 import { connection } from "next/server";
+import Header from "@/components/Header";
 
 export default async function PerfilPage() {
   await connection();
@@ -23,9 +24,14 @@ export default async function PerfilPage() {
   }
 
   return (
-    <main className={styles.page}>
-      <section className={styles.card}>
-        <div className={styles.formPanel}>
+    <div className="flex min-h-screen flex-col">
+      <header className="bg-(--corDoFooter)">
+        <Header />
+      </header>
+
+      <main className={`${styles.page} ${styles.profilePage}`}>
+        <section className={`${styles.card} ${styles.profileCard}`}>
+          <div className={`${styles.formPanel} ${styles.profileFormPanel}`}>
           <div className={styles.brand}>
             <img
               src="/img/reciclaTech.png"
@@ -50,8 +56,9 @@ export default async function PerfilPage() {
           </div>
           {user.role !== "admin" && <CloseAccountForm />}
           <p className="mt-5 text-center text-sm"><Link href="/perfil/produtos" className="font-semibold text-(--darkEmerald) underline">Acompanhar meus produtos e reservas</Link></p>
-        </div>
-      </section>
-    </main>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }
