@@ -36,7 +36,7 @@ export async function login(prevState, formData) {
   }
 
   await createSession(user.id);
-  redirect("/");
+  redirect(user.role === "admin" ? "/admin" : "/");
 }
 
 export async function register(prevState, formData) {

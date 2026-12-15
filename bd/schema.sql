@@ -217,7 +217,7 @@ ALTER TABLE  donations
 -- Restrições para tabelas  reservations 
 --
 ALTER TABLE  reservations 
-  ADD CONSTRAINT  reservations_ibfk_1  FOREIGN KEY ( device_id ) REFERENCES  devices  ( id ) ON DELETE CASCADE;
+  ADD CONSTRAINT  reservations_ibfk_1  FOREIGN KEY ( device_id ) REFERENCES  devices  ( id );
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
