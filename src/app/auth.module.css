@@ -39,6 +39,24 @@
   padding: 24px 24px 24px 0;
 }
 
+.profileCard {
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  margin: auto;
+}
+
+.profilePanel {
+  width: min(100%, 620px);
+  padding: 24px;
+}
+
+.profilePage {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #026939;
+}
+
 .brand {
   display: flex;
   align-items: center;

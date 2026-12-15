@@ -42,7 +42,7 @@ export default function ProfileMenu() {
           className="absolute right-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-md border-t-4 border-1 border-t-(--jadeGreen) bg-(--mintCream)/50 text-(--mintCream)"
         >
           <a
-            href="#"
+            href="/perfil"
             role="menuitem"
             className="block px-4 py-2"
           >

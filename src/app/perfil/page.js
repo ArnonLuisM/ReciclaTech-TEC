@@ -4,6 +4,7 @@ import { getSession } from "@/lib/session";
 import { findUserById } from "@/services/users";
 import ProfileForm from "@/components/ProfileForm";
 import styles from "@/app/auth.module.css";
+import Header from "@/components/Header";
 
 export default async function PerfilPage() {
   const session = await getSession();
@@ -19,9 +20,10 @@ export default async function PerfilPage() {
   }
 
   return (
-    <main className={styles.page}>
-      <section className={styles.card}>
-        <div className={styles.formPanel}>
+    <main className={`${styles.page} ${styles.profilePage}`}>
+      <Header/>
+      <section className={`${styles.card} ${styles.profileCard}`}>
+        <div className={`${styles.formPanel} ${styles.profilePanel}`}>
           <div className={styles.brand}>
             <img
               src="/img/reciclaTech.png"
