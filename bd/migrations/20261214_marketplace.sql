@@ -34,9 +34,15 @@ SET older.status = 'cancelled'
 WHERE older.status IN ('pending','confirmed');
 
 ALTER TABLE reservations
+  DROP FOREIGN KEY reservations_ibfk_1;
+
+ALTER TABLE reservations
   ADD KEY reservations_user_id_idx (user_id),
   ADD COLUMN active_device_id INT(11)
     GENERATED ALWAYS AS (CASE WHEN status IN ('pending','confirmed') THEN device_id ELSE NULL END) STORED,
   ADD UNIQUE KEY uq_reservations_active_device (active_device_id),
-  ADD CONSTRAINT reservations_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL,
   MODIFY COLUMN status ENUM('pending','confirmed','cancelled','completed') NOT NULL DEFAULT 'pending';
+
+ALTER TABLE reservations
+  ADD CONSTRAINT reservations_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL,
+  ADD CONSTRAINT reservations_ibfk_1 FOREIGN KEY (device_id) REFERENCES devices(id);
