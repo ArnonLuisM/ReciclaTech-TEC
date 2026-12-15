@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/session";
 import ProfileMenu from "./ProfileMenu";
 import AuthLinks from "./AuthLinks";
+import Link from "next/link";
 
 
 
@@ -15,7 +16,8 @@ async function Header() {
         </div>
       <div className="flex flex-wrap items-center justify-center gap-4">  
         <div className="flex flex-wrap justify-center gap-3 pt-2 mr-2 sm:pl-6 sm:pt-5 lg:pl-25">
-          <a href="#">Home</a>
+          <Link href="/">Home</Link>
+          <Link href="/adote">Equipamentos</Link>
           <a href="#">Ranking</a>
           <a href="#">Contato</a>
         </div>
